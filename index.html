@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="UTF-8">
+   <title>login</title>
+
+
+   <style>
+       body {
+           margin: 0;
+           font-family: Arial, sans-serif;
+           background: linear-gradient(135deg, #6a11cb, #2575fc);
+           height: 100vh;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+       }
+
+
+       .container {
+           background: white;
+           padding: 30px;
+           border-radius: 12px;
+           width: 320px;
+           box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+           text-align: center;
+       }
+
+
+       h2 {
+           color: #333;
+           margin-bottom: 15px;
+       }
+
+
+       input {
+           width: 100%;
+           padding: 10px;
+           margin: 8px 0;
+           border-radius: 8px;
+           border: 1px solid #ccc;
+           outline: none;
+       }
+
+
+       input:focus {
+           border-color: #6a11cb;
+           box-shadow: 0 0 5px rgba(106,17,203,0.4);
+       }
+
+
+       button {
+           width: 100%;
+           padding: 12px;
+           background: #6a11cb;
+           color: white;
+           border: none;
+           border-radius: 8px;
+           font-weight: bold;
+           cursor: pointer;
+       }
+
+
+       button:hover {
+           background: #4e0ea8;
+       }
+
+
+       #codigo {
+           margin-top: 15px;
+           background: #f4f4f4;
+           padding: 10px;
+           border-radius: 8px;
+           word-break: break-all;
+           font-size: 14px;
+       }
+   </style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+   <h2>Login</h2>
+
+
+   <input id="nome" placeholder="Seu nome">
+   <input id="email" placeholder="Seu email">
+   <input id="senha" type="password" placeholder="Crie uma senha">
+
+
+   <button onclick="enviar()">Cadastrar</button>
+
+
+   <div id="codigo"></div>
+</div>
+
+
+<script>
+function criptografar(texto) {
+   let resultado = "";
+   for (let letra of texto) {
+       resultado += String.fromCharCode(letra.charCodeAt(0) + 3);
+   }
+   return resultado;
+}
+
+
+function enviar() {
+   let senha = document.getElementById("senha").value;
+
+
+   let codigo = criptografar(senha);
+
+
+   document.getElementById("codigo").innerText =
+       "📩 Seu código de confirmação:\n\n" + codigo +
+       "\n\n👉 Envie esse código para confirmar seu cadastro";
+}
+</script>
+
+
+</body>
+</html>
+
